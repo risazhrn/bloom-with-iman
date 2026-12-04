@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {maxTarget,validTarget,manualTotal,goalUnit} from '../src/features/goals/model.ts';
+const goal={id:'a',title:'Tilawah',habit:'manual',target:30,manual:10,unit:'halaman'};
+const logs=[{goal_id:'a',month_start:'2026-12-01',amount:5},{goal_id:'a',month_start:'2026-12-01',amount:3},{goal_id:'b',month_start:'2026-12-01',amount:99},{goal_id:'a',month_start:'2026-11-01',amount:99}];
+test('opening balance and distinct activity totals',()=>assert.equal(manualTotal(goal,logs,'2026-12'),18));
+test('deleting a log reduces the total',()=>assert.equal(manualTotal(goal,logs.slice(1),'2026-12'),13));
+test('other months and goals are excluded',()=>assert.equal(manualTotal(goal,logs.slice(2),'2026-12'),10));
+test('leap February salah maximum',()=>assert.equal(maxTarget('salah','2024-02'),145));
+test('February habit maximum',()=>assert.equal(maxTarget('Tilawah','2026-02'),28));
+test('invalid target rejected',()=>{assert.equal(validTarget(31,'Tilawah','2026-02'),false);assert.equal(validTarget(1.5,'manual','2026-02'),false);assert.equal(validTarget(0,'manual','2026-02'),false)});
+test('manual unit preserved',()=>assert.equal(goalUnit(goal),'halaman'));

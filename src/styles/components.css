@@ -1,0 +1,226 @@
+.pixel-asset {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pixel-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  image-rendering: pixelated;
+}
+
+.motivation-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 19px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  box-shadow: var(--shadow-soft);
+}
+
+.motivation-pink {
+  background: #f9e0e8;
+}
+
+.motivation-cream {
+  background: #fff1dc;
+}
+
+.motivation-sage {
+  background: var(--color-sage);
+}
+
+.motivation-lavender {
+  background: #f0eaf8;
+}
+
+.motivation-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 75%);
+  color: var(--color-rose);
+}
+
+.motivation-content {
+  min-width: 0;
+}
+
+.motivation-content h3 {
+  margin-bottom: 3px;
+}
+
+.motivation-content p {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: left;
+}
+
+.empty-state img {
+  width: min(28%, 132px);
+  max-height: 112px;
+  object-fit: contain;
+}
+
+.empty-state h3 {
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.bloom-modal {
+  width: min(620px, calc(100vw - 28px));
+  max-width: 620px;
+  max-height: min(86dvh, 820px);
+  overflow: auto;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: 0 20px 70px rgb(62 30 42 / 25%);
+}
+
+.bloom-modal::backdrop {
+  background: rgb(53 27 37 / 42%);
+  backdrop-filter: blur(3px);
+}
+
+.modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.modal-heading h2 {
+  font-size: 1.35rem;
+}
+
+.dialog-goal-title {
+  margin-bottom: 14px;
+  color: var(--color-rose-dark);
+  font-weight: 900;
+}
+
+.dialog-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.login {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, rgb(245 198 213 / 40%), transparent 28%),
+    radial-gradient(circle at 85% 85%, rgb(255 239 214 / 75%), transparent 30%),
+    var(--color-bg);
+}
+
+.login-card {
+  position: relative;
+  width: min(100%, 480px);
+  padding: 34px clamp(22px, 5vw, 40px);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-card);
+  box-shadow: 0 14px 38px rgb(82 43 53 / 10%);
+  text-align: center;
+}
+
+.login-sparkles {
+  margin-bottom: 8px;
+  color: var(--color-gold);
+  font-size: 1.25rem;
+  letter-spacing: 0.5rem;
+}
+
+.login-illustration {
+  width: 180px;
+  height: 140px;
+  margin: 0 auto 10px;
+  object-fit: contain;
+}
+
+.login-card h1 {
+  margin-bottom: 10px;
+  font-size: 2.4rem;
+}
+
+.login-card .script {
+  margin-bottom: 18px;
+}
+
+.login-features {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.login-features span {
+  padding: 7px 10px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 999px;
+  background: #fff3f6;
+  color: var(--color-rose-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.login-card > button {
+  width: 100%;
+}
+
+.login-help {
+  margin-top: 15px;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.login-error {
+  margin-top: 10px;
+  color: #9c304f;
+  font-size: 0.86rem;
+}
+
+.login-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-rose-dark);
+  font-weight: 800;
+}
+
+.login-loading > div {
+  display: grid;
+  gap: 10px;
+}

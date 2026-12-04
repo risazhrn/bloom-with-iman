@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-bg: #fcf0ec;
+  --color-card: #fffaf5;
+  --color-card-pink: #fff3f6;
+  --color-ink: #43252e;
+  --color-muted: #795b63;
+  --color-rose: #963e5e;
+  --color-rose-dark: #713047;
+  --color-pink: #f6dce5;
+  --color-pink-strong: #efb6c9;
+  --color-border: #d9a9b7;
+  --color-border-soft: #ead0d5;
+  --color-sage: #e8efdc;
+  --color-sage-border: #b9c8aa;
+  --color-sage-ink: #4d6b47;
+  --color-cream: #fff0d9;
+  --color-gold: #d4a35e;
+  --shadow-soft: 0 3px 0 rgb(111 48 70 / 10%);
+  --shadow-card: 0 8px 24px rgb(89 44 58 / 5%);
+  --sidebar-width: 218px;
+  --page-gutter: clamp(18px, 2.4vw, 38px);
+  --layout-gap: 18px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --transition-fast: 160ms ease;
+
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
