@@ -141,7 +141,9 @@ export function useBloomData(userId?: string) {
   }, [userId]);
 
   const load = useCallback(async () => {
-    if (supabase && !userId) return;
+    const client = supabase;
+
+    if (client && !userId) return;
     if (pendingRef.current.size > 0 || busyRef.current) return;
 
     const generation = generationRef.current;
@@ -154,11 +156,11 @@ export function useBloomData(userId?: string) {
       let nextActivities: Activity[] = [];
       let missingActivityMigration = false;
 
-      if (supabase && userId) {
+      if (client && userId) {
         const readAll = async (table: string, columns: string, orderBy: string) => {
           const rows: any[] = [];
           for (let offset = 0; ; offset += 500) {
-            const { data, error } = await supabase
+            const { data, error } = await client
               .from(table)
               .select(columns)
               .eq('user_id', userId)
@@ -222,7 +224,7 @@ export function useBloomData(userId?: string) {
       setActivities(nextActivities);
       setActivityMigrationMissing(missingActivityMigration);
       setReady(true);
-      if (supabase) {
+      if (client) {
         setLastSync(new Date());
         setStatus(
           missingActivityMigration
