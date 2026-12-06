@@ -1,4 +1,4 @@
-import { BookOpen, Cloud, LogOut, Shield } from 'lucide-react';
+import { Cloud, LogOut, Monitor, RefreshCw, UserRound } from 'lucide-react';
 import PageIntro from '../../components/layout/PageIntro';
 import PixelIcon from '../../components/ui/PixelIcon';
 import type { Session } from '@supabase/supabase-js';
@@ -31,16 +31,16 @@ export default function SettingsPage({
         subtitle="Pengaturan sederhana untuk menjaga akun dan catatanmu tetap aman."
       />
 
-      <section className="paper card-soft">
+      <section className="paper card-soft settings-account">
         <div className="section-title">
           <div>
             <p className="kicker">ACCOUNT</p>
-            <h2>Account & privacy</h2>
+            <h2 className="settings-title"><UserRound size={24} aria-hidden="true" /> Account & privacy <span aria-hidden="true">♡</span></h2>
           </div>
-          <small className="bubble">{cloudEnabled ? 'Cloud sync' : 'Demo lokal'}</small>
+          <small className="bubble"><Cloud size={15} aria-hidden="true" />{cloudEnabled ? 'Cloud sync' : 'Demo lokal'}</small>
         </div>
         <div className="account-profile">
-          <div className="profile-initial">{fullName.slice(0, 1).toUpperCase()}</div>
+          <div className="profile-initial" aria-hidden="true">{fullName.slice(0, 1).toUpperCase()}</div>
           <div>
             <strong>{fullName}</strong>
             <p>{email}</p>
@@ -48,26 +48,31 @@ export default function SettingsPage({
         </div>
         <div className="privacy-grid">
           <div className="tiny-info">
-            <Shield size={18} aria-hidden="true" />
+            <img className="settings-info-art" src="/pixel/ui/privacy-heart.svg" alt="" />
             <div>
-              <strong>Privasi terjaga</strong>
+              <strong>{cloudEnabled ? 'Privasi terjaga' : 'Penyimpanan lokal'}</strong>
               <p>
-                Akses cloud dibatasi pada akunmu. Perubahan yang belum tersinkron dapat tersimpan sementara di browser ini; hindari perangkat bersama.
+                {cloudEnabled ? 'Akses cloud dibatasi pada akunmu. Perubahan yang belum tersinkron dapat tersimpan sementara di browser ini; hindari perangkat bersama.' : 'Catatan demo tersimpan di browser ini. Hindari menyimpan informasi pribadi pada perangkat bersama.'}
               </p>
             </div>
           </div>
           <div className="tiny-info">
-            <Cloud size={18} aria-hidden="true" />
+            <img className="settings-info-art" src="/pixel/ui/sync-devices.svg" alt="" />
             <div>
-              <strong>Sinkron antar perangkat</strong>
-              <p>Kalau login dengan akun yang sama, data akan ikut terbawa.</p>
+              <strong>{cloudEnabled ? 'Sinkron antar perangkat' : 'Mode demo'}</strong>
+              <p>{cloudEnabled ? 'Kalau login dengan akun yang sama, data akan ikut terbawa.' : 'Sinkronisasi antar perangkat belum aktif.'}</p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="paper settings-sync">
-        <p className="kicker">CLOUD SYNC</p>
+        <div className="section-title settings-sync-heading">
+          <div>
+            <p className="kicker">{cloudEnabled ? 'CLOUD SYNC' : 'LOCAL STORAGE'}</p>
+            <h2 className="settings-title"><PixelIcon name="cloud" /> {cloudEnabled ? 'Sinkronisasi cloud' : 'Penyimpanan lokal'} <span aria-hidden="true">♡</span></h2>
+          </div>
+        </div>
         <div className="sync-detail" data-ok={status.startsWith('Tersinkronisasi')}>
           <PixelIcon name="cloud" />
           <div>
@@ -75,15 +80,15 @@ export default function SettingsPage({
             <p>
               {lastSync
                 ? `Sinkron terakhir pada sesi ini: ${lastSync.toLocaleString('id-ID')}`
-                : 'Belum ada sinkronisasi cloud pada sesi ini.'}
+                : cloudEnabled ? 'Belum ada sinkronisasi cloud pada sesi ini.' : 'Data disimpan di browser ini.'}
             </p>
           </div>
           {cloudEnabled && (
-            <button type="button" className="plain" onClick={onRetry}>Sinkronkan</button>
+            <button type="button" className="settings-sync-action" onClick={onRetry}><RefreshCw size={17} aria-hidden="true" /> Sinkronkan</button>
           )}
         </div>
         <div className="device-current">
-          <BookOpen size={22} aria-hidden="true" />
+          <Monitor size={22} aria-hidden="true" />
           <div>
             <strong>Browser ini</strong>
             <p>{cloudEnabled ? 'Akun yang sama dapat digunakan di perangkat lain.' : 'Data demo tersimpan di browser ini.'}</p>
@@ -91,7 +96,7 @@ export default function SettingsPage({
           <small className="bubble">Perangkat saat ini</small>
         </div>
         {cloudEnabled && (
-          <button type="button" onClick={onSignOut}>
+          <button type="button" className="plain logout-action" onClick={onSignOut}>
             <LogOut size={16} /> Logout
           </button>
         )}

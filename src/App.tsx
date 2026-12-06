@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Flower2, Sparkles } from 'lucide-react';
 import AppShell from './components/layout/AppShell';
+import FeedbackToast from './components/FeedbackToast';
 import type { Entry, EntryPatch, Goal, PageName } from './types';
 import { useAuth } from './features/auth/useAuth';
 import LoginPage from './features/auth/LoginPage';
@@ -232,7 +233,7 @@ export default function App() {
         onRetry={store.retry}
         onSignOut={() => {
           if (store.pendingCount > 0) {
-            window.alert('Masih ada perubahan yang belum tersinkron. Coba sinkronkan terlebih dahulu ya.');
+            store.notify({kind:'warning', title:'Perubahan belum tersinkron', message:'Sinkronkan catatan sebelum keluar agar perubahan tidak hilang.', retry:true});
             store.retry();
             return;
           }
@@ -279,6 +280,7 @@ export default function App() {
       }
     >
       {pageContent}
+      <FeedbackToast feedback={store.feedback} onDismiss={store.dismissFeedback} onRetry={store.retry} />
     </AppShell>
   );
 }

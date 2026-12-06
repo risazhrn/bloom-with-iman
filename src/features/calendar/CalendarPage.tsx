@@ -84,12 +84,12 @@ export default function CalendarPage({
             Kembali ke hari ini
           </button>
           <div className="calendar-legend" aria-label="Legenda kalender">
-            <span>✓ Ibadah</span>
-            <span>♡ Jurnal</span>
-            <span>☾ Puasa</span>
-            <span>✿ Menstruasi</span>
-            <span>· Catatan</span>
-            <span>◆ Progress target</span>
+            <span><b data-mark="✓">✓</b> Ibadah</span>
+            <span><b data-mark="♡">♡</b> Jurnal</span>
+            <span><b data-mark="☾">☾</b> Puasa</span>
+            <span><b data-mark="✿">✿</b> Menstruasi</span>
+            <span><b data-mark="·">·</b> Catatan</span>
+            <span><b data-mark="◆">◆</b> Progress target</span>
           </div>
         </section>
 

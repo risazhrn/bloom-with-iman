@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Target } from 'lucide-react';
 import CalendarGrid from '../../components/CalendarGrid';
 import PageIntro from '../../components/layout/PageIntro';
 import PixelAsset from '../../components/ui/PixelAsset';
@@ -48,14 +48,11 @@ export default function HomePage({
 }: HomePageProps) {
   return (
     <div className="pixel-dashboard">
-      <div className="pixel-welcome">
-        <PageIntro
-          page="Home"
-          title={`Assalamu’alaikum, ${firstName}`}
-          subtitle="Semoga hari ini penuh ketenangan dan keberkahan."
-        />
-        <img className="reference-window" src="/pixel/ref-window.webp" alt="" aria-hidden="true" />
-      </div>
+      <PageIntro
+        page="Home"
+        title={`Assalamu’alaikum, ${firstName}`}
+        subtitle="Semoga hari ini penuh ketenangan dan keberkahan."
+      />
 
       <div className="stats pixel-stats">
         <button type="button" className="paper pixel-stat" onClick={() => onNavigate('Worship')}>
@@ -88,7 +85,7 @@ export default function HomePage({
         <div className="motivation-character">
           <img
             className="reference-girl"
-            src="/pixel/v17/girl-reading.png"
+            src="/pixel/ui/cozy-sanctuary.webp"
             alt="Ilustrasi muslimah membaca Al-Qur’an"
           />
         </div>
@@ -97,15 +94,12 @@ export default function HomePage({
           <h2>{reminder.title}</h2>
           <p>{reminder.body}</p>
         </div>
-        <div className="motivation-mosque" aria-hidden="true">
-          <img className="banner-moon" src="/pixel/v17/mosque-moon.png" alt="" />
-        </div>
       </section>
 
       <div className="pixel-home-grid">
         <section className="paper home-prayer-preview">
           <h2 className="icon-heading">
-            <img className="reference-heading-icon" src="/pixel/v17/prayer-rug.png" alt="" />
+            <img className="reference-heading-icon" src="/pixel/v15/worship.png" alt="" />
             Today’s Worship
           </h2>
           <div className="home-prayer-list">
@@ -146,18 +140,18 @@ export default function HomePage({
               </h2>
               <p className="hint">Satu kalimat syukur hari ini.</p>
             </div>
-            <span className="diary-sparkle" aria-hidden="true">✦</span>
           </div>
           <label className="diary-input-label" htmlFor="home-gratitude">Hal kecil yang kamu syukuri</label>
-          <textarea
-            id="home-gratitude"
-            rows={3}
-            placeholder="Alhamdulillah for today…"
-            value={entry.journal.gratitude || ''}
-            onChange={(event) => saveEntry({ journal: { gratitude: event.target.value } })}
-          />
+          <div className="diary-writing-area">
+            <textarea
+              id="home-gratitude"
+              rows={3}
+              placeholder="Alhamdulillah for today…"
+              value={entry.journal.gratitude || ''}
+              onChange={(event) => saveEntry({ journal: { gratitude: event.target.value } })}
+            />
+          </div>
           <div className="diary-card-footer">
-            <img className="reference-scene" src="/pixel/v16/journal-scene.webp" alt="" aria-hidden="true" />
             <button type="button" onClick={() => onNavigate('Journal')}>
               Lanjutkan jurnal <span aria-hidden="true">→</span>
             </button>
@@ -174,7 +168,7 @@ export default function HomePage({
             >
               <ChevronLeft size={18} />
             </button>
-            <h2>{formatMonth(month)}</h2>
+            <h2><CalendarDays size={18} aria-hidden="true" />{formatMonth(month)}</h2>
             <button
               type="button"
               className="plain icon-only"
@@ -196,7 +190,7 @@ export default function HomePage({
             }}
           />
           <button type="button" className="plain" onClick={() => onNavigate('Calendar')}>
-            Buka kalender <span aria-hidden="true">→</span>
+            <CalendarDays size={17} aria-hidden="true" /> Buka kalender <span aria-hidden="true">→</span>
           </button>
         </section>
 
@@ -207,7 +201,7 @@ export default function HomePage({
               Monthly Goals ♡
             </h2>
             <button type="button" className="plain" onClick={() => onNavigate('Goals')}>
-              Kelola target
+              <Target size={17} aria-hidden="true" /> Kelola target
             </button>
           </div>
           {goals.length > 0 ? (
@@ -229,9 +223,6 @@ export default function HomePage({
           )}
         </section>
 
-        <div className="home-flower-scene" aria-hidden="true">
-          <img src="/pixel/ref-cozy.webp" alt="" />
-        </div>
       </div>
     </div>
   );

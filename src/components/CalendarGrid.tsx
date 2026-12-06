@@ -24,7 +24,7 @@ export default function CalendarGrid({
       {['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((day) => (
         <small key={day}>{day}</small>
       ))}
-      {Array.from({ length: 42 }, (_, index) => {
+      {Array.from({ length: Math.ceil((offset + daysInMonth) / 7) * 7 }, (_, index) => {
         const day = index - offset + 1;
         if (day < 1 || day > daysInMonth) {
           return <div className="calendar-empty" key={`empty-${index}`} aria-hidden="true" />;
@@ -52,7 +52,7 @@ export default function CalendarGrid({
             onClick={() => onSelect(date)}
           >
             <strong>{day}</strong>
-            {!mini && <small className="calendar-marks">{info.marks.join(' ')}</small>}
+            {!mini && <small className="calendar-marks">{info.marks.map(mark => <span key={mark} data-mark={mark}>{mark}</span>)}</small>}
           </button>
         );
       })}

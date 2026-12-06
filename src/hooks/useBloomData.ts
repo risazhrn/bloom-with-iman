@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Activity, Entry, EntryPatch, Goal } from '../types';
 import { createEmptyEntry } from '../lib/entry';
 import { supabase } from '../lib/supabase';
+import { mutationFeedback, type Feedback } from '../lib/feedback';
 
 type SyncOperation =
   | { kind: 'entry'; date: string; patch: Record<string, unknown> }
@@ -113,6 +114,20 @@ export function useBloomData(userId?: string) {
   const [lastSync, setLastSync] = useState<Date | null>(null);
   const [activityMigrationMissing, setActivityMigrationMissing] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const feedbackSequence = useRef(0);
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const notify = useCallback((message: Omit<Feedback, 'id'>, delay = 0) => {
+    if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
+    const publish = () => setFeedback({ ...message, id: ++feedbackSequence.current });
+    if (delay) feedbackTimer.current = setTimeout(publish, delay);
+    else publish();
+  }, []);
+  const dismissFeedback = useCallback((id: number) => setFeedback(current => current?.id === id ? null : current), []);
+  const localFailure = useCallback(() => {
+    setStatus('Penyimpanan lokal belum berhasil');
+    notify({ kind: 'error', title: 'Belum berhasil disimpan', message: 'Perubahan masih ada di tampilan, tetapi belum tersimpan di browser. Periksa ruang penyimpanan dan coba ubah kembali.' });
+  }, [notify]);
 
   const entriesRef = useRef<Record<string, Entry>>({});
   const goalsRef = useRef<Record<string, Goal[]>>({});
@@ -281,6 +296,7 @@ export function useBloomData(userId?: string) {
     busyRef.current = true;
     const generation = generationRef.current;
     let completed = false;
+    const acknowledged: SyncOperation[] = [];
 
     try {
       while (pendingRef.current.size > 0 && generation === generationRef.current) {
@@ -293,6 +309,7 @@ export function useBloomData(userId?: string) {
         await executeOperation(operation);
         if (generation !== generationRef.current) return;
 
+        acknowledged.push(operation);
         if (pendingRef.current.get(key) === operation) {
           pendingRef.current.delete(key);
         }
@@ -301,20 +318,22 @@ export function useBloomData(userId?: string) {
       }
 
       if (generation === generationRef.current) {
-        setLastSync(new Date());
         setStatus('Tersinkronisasi ♡');
+        setLastSync(new Date());
+        if (acknowledged.length) notify(mutationFeedback(acknowledged, true));
         completed = true;
       }
     } catch (error) {
       console.error('Could not sync Bloom data', error);
       if (generation === generationRef.current) {
         setStatus('Belum berhasil menyimpan — klik Coba lagi ♡');
+        notify({ kind: 'error', title: 'Belum berhasil menyimpan', message: 'Sebagian perubahan mungkin sudah tersimpan. Perubahan yang masih tertunda akan dicoba lagi.', retry: true });
       }
     } finally {
       busyRef.current = false;
       if (completed && generation === generationRef.current) void load();
     }
-  }, [executeOperation, load, persistQueue, userId]);
+  }, [executeOperation, load, persistQueue, userId, notify]);
 
   const enqueue = useCallback(
     (key: string, operation: SyncOperation, delay = 0) => {
@@ -346,8 +365,9 @@ export function useBloomData(userId?: string) {
         try {
           localStorage.setItem(DEMO_KEYS.entries, JSON.stringify(nextEntries));
           setStatus('Tersimpan di browser ♡');
+          notify(mutationFeedback([{ kind: 'entry' }], false), patch.journal || 'notes' in patch ? 700 : 0);
         } catch {
-          setStatus('Penyimpanan lokal belum berhasil');
+          localFailure();
         }
         return;
       }
@@ -365,7 +385,7 @@ export function useBloomData(userId?: string) {
         }
       }
     },
-    [enqueue],
+    [enqueue, notify, localFailure],
   );
 
   const saveGoals = useCallback(
@@ -377,6 +397,8 @@ export function useBloomData(userId?: string) {
       const removed = previousGoals
         .filter((goal) => !nextGoals.some((item) => item.id === goal.id))
         .map((goal) => goal.id);
+      let localCleanupFailed = false;
+      if (changed.length === 0 && removed.length === 0) return;
       if (removed.length > 0) {
         const removedIds = new Set(removed);
         const remainingActivities = activitiesRef.current.filter((activity) => !removedIds.has(activity.goal_id));
@@ -386,7 +408,7 @@ export function useBloomData(userId?: string) {
           try {
             localStorage.setItem(DEMO_KEYS.activities, JSON.stringify(remainingActivities));
           } catch {
-            setStatus('Riwayat progress belum berhasil diperbarui');
+            localCleanupFailed = true;
           }
         }
       }
@@ -398,21 +420,23 @@ export function useBloomData(userId?: string) {
       if (!supabase) {
         try {
           localStorage.setItem(DEMO_KEYS.goals, JSON.stringify(next));
+          if (localCleanupFailed) throw new Error('Activity cleanup failed');
           setStatus('Tersimpan di browser ♡');
+          notify(mutationFeedback([{ kind: 'goals', removed }], false));
         } catch {
-          setStatus('Penyimpanan lokal belum berhasil');
+          localFailure();
         }
         return;
       }
 
-      enqueue(`goals:${month}`, {
+      enqueue(`goals:${month}:${crypto.randomUUID()}`, {
         kind: 'goals',
         month: `${month}-01`,
         changed,
         removed,
       });
     },
-    [enqueue],
+    [enqueue, notify, localFailure],
   );
 
   const saveActivity = useCallback(
@@ -428,15 +452,16 @@ export function useBloomData(userId?: string) {
         try {
           localStorage.setItem(DEMO_KEYS.activities, JSON.stringify(next));
           setStatus('Tersimpan di browser ♡');
+          notify(mutationFeedback([{ kind: 'activity', remove }], false));
         } catch {
-          setStatus('Penyimpanan lokal belum berhasil');
+          localFailure();
         }
         return;
       }
 
       enqueue(`activity:${activity.id}`, { kind: 'activity', activity, remove });
     },
-    [enqueue],
+    [enqueue, notify, localFailure],
   );
 
   const retry = useCallback(() => {
@@ -446,6 +471,8 @@ export function useBloomData(userId?: string) {
 
   useEffect(() => {
     generationRef.current += 1;
+    setFeedback(null);
+    if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
     activeUserRef.current = userId;
     setLastSync(null);
     setActivityMigrationMissing(false);
@@ -480,6 +507,7 @@ export function useBloomData(userId?: string) {
 
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
       window.removeEventListener('focus', refreshWhenAvailable);
       window.removeEventListener('online', refreshWhenAvailable);
       window.clearInterval(interval);
@@ -506,6 +534,7 @@ export function useBloomData(userId?: string) {
     lastSync,
     activityMigrationMissing,
     pendingCount,
+    feedback, notify, dismissFeedback,
     saveEntry,
     saveGoals,
     saveActivity,

@@ -1,6 +1,7 @@
 import type { PageName } from '../../types';
 
 const PAGE_ART: Partial<Record<PageName, string>> = {
+  Home: '/pixel/scene-mosque-scene.webp',
   Calendar: '/pixel/scene-books.webp',
   Worship: '/pixel/ref-cozy.webp',
   Journal: '/pixel/v16/journal-scene.webp',

@@ -8,17 +8,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .mini-calendar,
-  .pixel-goals {
-    grid-column: auto;
-  }
-
-  .home-flower-scene {
-    display: none;
-  }
+  .mini-calendar, .pixel-goals { grid-column: auto; }
+  .prayers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .pixel-motivation.paper {
-    grid-template-columns: minmax(125px, 0.65fr) minmax(0, 1.8fr) minmax(75px, 0.4fr);
+    grid-template-columns: minmax(100px, 0.65fr) minmax(0, 1.8fr);
   }
 }
 
@@ -31,12 +25,17 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .calendar-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  .calendar-layout, .worship-bottom {
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .stats .pixel-stat { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pixel-home-grid { grid-template-columns: minmax(0, 1fr); }
+  .pixel-home-grid > .paper { grid-column: 1; }
+  .moods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
   .compact-goal-row {
-    grid-template-columns: minmax(160px, 1fr) minmax(120px, 0.9fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   }
 
   .compact-goal-actions {
@@ -66,8 +65,7 @@
     background: #512b35;
   }
 
-  .brand,
-  .reference-flowers {
+  .brand {
     display: none;
   }
 
@@ -148,11 +146,6 @@
     height: 72px;
   }
 
-  .reference-window {
-    width: 94px;
-    height: 72px;
-  }
-
   .stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
@@ -186,7 +179,7 @@
 
   .pixel-motivation.paper {
     min-height: 116px;
-    grid-template-columns: 82px minmax(0, 1fr) 54px;
+    grid-template-columns: 82px minmax(0, 1fr);
     gap: 7px;
     padding: 7px;
   }
@@ -194,10 +187,6 @@
   .reference-girl {
     height: 120px;
     margin: 2px;
-  }
-
-  .banner-moon {
-    height: 66px;
   }
 
   .pixel-ribbon {
@@ -231,13 +220,9 @@
     grid-column: 1;
   }
 
-  .home-flower-scene {
-    display: none;
-  }
-
   .diary-card textarea {
     min-height: 100px;
-    height: 108px;
+    height: auto;
   }
 
   .calendar-panel .calendar button,
@@ -280,7 +265,7 @@
     padding-left: 0;
   }
 
-  .compact-goal-actions button {
+  .compact-goal-actions button:not(.icon-only) {
     flex: 1 1 auto;
   }
 
@@ -338,14 +323,9 @@
     justify-content: flex-start;
   }
 
-  .page-art-stack,
-  .reference-window {
-    display: none;
-  }
+  .page-art-stack { display: none; }
 
-  .page-intro {
-    min-height: 0;
-  }
+  .page-intro { min-height: 0; }
 
   .page-intro h1 {
     font-size: 1.7rem;
@@ -355,7 +335,7 @@
     grid-template-columns: 1fr;
   }
 
-  .pixel-stat {
+  .stats .pixel-stat {
     min-height: 72px;
     flex-direction: row;
     align-items: center;
@@ -370,7 +350,7 @@
 
   .pixel-stat > div {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 2px 8px;
     flex: 1;
@@ -391,10 +371,6 @@
     min-height: 104px;
   }
 
-  .motivation-mosque {
-    display: none;
-  }
-
   .reference-girl {
     height: 90px;
     margin: 0px;
@@ -409,7 +385,7 @@
   }
 
   .motivation-copy p {
-    font-size: 0.72rem;
+    font-size: 0.85rem;
   }
 
   .paper {
@@ -496,17 +472,13 @@
     flex-direction: column;
   }
 
-  .diary-card-footer small {
-    max-width: none;
-  }
-
   .diary-card-footer button {
     width: 100%;
   }
 
   .calendar-panel .calendar button,
   .calendar-panel .calendar-empty {
-    min-height: 39px;
+    min-height: 44px;
   }
 
   .calendar-legend {
@@ -517,4 +489,62 @@
   .activity-row {
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
+}
+
+/* Mid-sized desktop: avoid three narrow dashboard cards beside the sidebar. */
+@media (min-width: 1281px) and (max-width: 1450px) {
+  .pixel-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pixel-home-grid > .paper { grid-column: auto; }
+  .prayers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .bloom-modal {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    border-radius: 15px;
+  }
+  .modal-heading { padding: 12px 15px; }
+  .modal-body { padding: 15px 15px 18px; }
+  .modal-body input, .modal-body select, .modal-body textarea,
+  input:not([type='checkbox']), select, textarea { font-size: 16px; }
+  .modal-body .actions > button, .dialog-footer-actions > button { flex: 1 1 120px; }
+  .date-controls { width: 100%; }
+  .date-controls label { flex: 1 1 180px; }
+  .date-controls .date { flex: 1; }
+  .pixel-goal-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .pixel-goal-row progress { grid-column: 1 / -1; grid-row: 2; }
+  .pixel-goal-row strong { grid-column: 2; grid-row: 1; }
+  .sync-detail, .device-current { flex-wrap: wrap; }
+  .sync-detail > div, .device-current > div { flex: 1 1 160px; }
+  .sync-detail > button { width: 100%; }
+  .calendar-panel .calendar { gap: 4px; }
+  .calendar-mini button, .calendar-mini .calendar-empty { min-height: 40px; }
+  .home-prayer-row { grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1.8fr); }
+  .home-prayer-row select, .prayer-card select { min-height: 44px; }
+  .login { padding: 14px; }
+  .login-card { padding: 22px 16px; }
+  .login-card h1 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+}
+
+@media (max-width: 360px) {
+  .app-sidebar { padding-inline: 4px; }
+  .app-sidebar nav { gap: 2px; }
+  .app-sidebar nav button { font-size: 0.61rem; }
+  .nav-pixel { flex-basis: 23px; }
+  .pixel-home-grid > .paper { padding: 12px; }
+  .pixel-motivation.paper { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .motivation-character { display: none; }
+  .calendar-panel .calendar { gap: 3px; }
+  .day-summary > div { padding: 9px; }
+  .compact-goal-summary { grid-template-columns: minmax(0, 1fr); }
+  .compact-goal-summary > .paper { flex-direction: row; align-items: center; min-height: 60px; }
+  .compact-goal-summary > .paper > div { flex: 1; }
+  .compact-goal-summary strong { margin-top: 0; }
+}
+
+@media (max-height: 500px) {
+  .bloom-modal { max-height: calc(100dvh - 16px); }
+  .modal-heading { padding-block: 8px; }
+  .modal-body { padding-block: 12px; }
 }

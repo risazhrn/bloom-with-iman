@@ -9,6 +9,8 @@ import { isGoalCompleted } from '../../lib/entry';
 import { goalUnit, validTarget } from './model';
 import GoalEditor from './GoalEditor';
 import Modal from '../../components/Modal';
+import DeleteConfirm from '../../components/DeleteConfirm';
+import GardenStage from '../../components/GardenStage';
 import {
   CreateGoalDialog,
   GoalHistoryDialog,
@@ -43,6 +45,7 @@ export default function GoalsPage({
   onChooseDate,
 }: GoalsPageProps) {
   const [dialog, setDialog] = useState<GoalDialog>(null);
+  const [deletion, setDeletion] = useState<{ goal: Goal; activity?: Activity } | null>(null);
   const [filter, setFilter] = useState<GoalFilter>('all');
   const [selectedGoalId, setSelectedGoalId] = useState('');
   const [editingActivity, setEditingActivity] = useState<Activity | undefined>();
@@ -77,8 +80,7 @@ export default function GoalsPage({
   };
 
   const handleDeleteGoal = (goal: Goal) => {
-    if (!window.confirm(`Hapus target “${goal.title}” beserta riwayat progress-nya?`)) return;
-    onSaveGoals(goals.filter((item) => item.id !== goal.id));
+    setDeletion({ goal });
   };
 
   const openSourcePage = (goal: Goal) => {
@@ -161,19 +163,12 @@ export default function GoalsPage({
                 const value = progress(goal);
                 const completed = isGoalCompleted(goal, value);
                 const percentage = Math.min(100, Math.round((value / goal.target) * 100));
-                const asset =
-                  goal.habit === 'manual'
-                    ? 'book'
-                    : goal.habit === 'journal'
-                      ? 'journal'
-                      : goal.habit.startsWith('fasting')
-                        ? 'moon'
-                        : 'sprout';
+
 
                 return (
                   <article className="compact-goal-row" key={goal.id} data-completed={completed}>
                     <div className="goal-name">
-                      <PixelAsset name={asset} />
+                      <GardenStage value={value} target={goal.target} />
                       <div>
                         <h3>{goal.title}</h3>
                         <small>
@@ -264,7 +259,7 @@ export default function GoalsPage({
         />
       )}
 
-      {dialog === 'history' && selectedGoal && (
+      {dialog === 'history' && selectedGoal && !deletion && (
         <GoalHistoryDialog
           goal={selectedGoal}
           month={month}
@@ -276,8 +271,22 @@ export default function GoalsPage({
           }}
           onEdit={openActivityEditor}
           onDelete={(activity) => {
-            if (!window.confirm('Hapus catatan progress ini?')) return;
-            onSaveActivity(activity, true);
+            setDeletion({ goal: selectedGoal, activity });
+          }}
+        />
+      )}
+
+      {deletion && (
+        <DeleteConfirm
+          title={deletion.activity ? 'Hapus catatan progress?' : 'Hapus target ini?'}
+          item={deletion.activity ? `${deletion.goal.title} · +${deletion.activity.amount} ${goalUnit(deletion.goal)}` : deletion.goal.title}
+          description={deletion.activity ? 'Catatan progress ini akan dihapus dan jumlah progress target akan disesuaikan.' : 'Target dan seluruh riwayat progress manual terkait akan dihapus. Catatan ibadah dan jurnal harian tetap aman.'}
+          onCancel={() => setDeletion(null)}
+          onConfirm={() => {
+            if (deletion.activity) onSaveActivity(deletion.activity, true);
+            else onSaveGoals(goals.filter(item => item.id !== deletion.goal.id));
+            setDeletion(null);
+            closeDialog();
           }}
         />
       )}

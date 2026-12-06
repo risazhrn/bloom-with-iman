@@ -1,6 +1,8 @@
-# Bloom with Iman · v0.20.0
+# Bloom with Iman · v0.22.0 — Little Garden Sanctuary
 
 Aplikasi jurnal spiritual personal dengan nuansa pastel-pixel. Versi ini merapikan arsitektur React, memisahkan halaman berdasarkan fitur, menyatukan design system, dan memperbaiki layout untuk desktop, tablet, serta ponsel.
+
+Little Garden Sanctuary: perbaikan layout, aset pixel, toast penyimpanan/penghapusan dan modal konfirmasi delete. Lihat [CHANGELOG-v0.22.0.md](CHANGELOG-v0.22.0.md) untuk perubahan, batasan dan checklist QA. Redesign sebelumnya: Cozy Pixel. Lihat [CHANGELOG-v0.21.0.md](CHANGELOG-v0.21.0.md) untuk perubahan dan batasan pengujian. Riwayat versi sebelumnya ada di [CHANGELOG-v0.20.1.md](CHANGELOG-v0.20.1.md).
 
 ## Teknologi
 
@@ -15,7 +17,7 @@ Aplikasi jurnal spiritual personal dengan nuansa pastel-pixel. Versi ini merapik
 Gunakan Node.js 22.12+ (lihat `.nvmrc`).
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 

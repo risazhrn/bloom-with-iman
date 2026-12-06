@@ -1,11 +1,5 @@
-Bloom with Iman — v0.17 Pixel Assets
+Bloom with Iman — active v17 illustrations
 
-All six files are transparent-background PNG illustrations generated as a cohesive pixel-art set:
-- mosque-moon.png
-- window-night.png
-- girl-reading.png
-- cozy-cat.png
-- tulip-trio.png
-- prayer-rug.png
-
-These are UI illustrations and do not contain interface text. Keep the PNG files together under public/pixel/v17/ so the app paths resolve.
+mosque-moon.png — sidebar brand
+girl-reading.png — login, motivation and settings welcome
+tulip-trio.png — Home goal heading and sidebar garden

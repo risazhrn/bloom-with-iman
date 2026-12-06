@@ -1,0 +1,78 @@
+/* Little Garden Sanctuary — shared details, accessible controls, feedback. */
+:root { --radius-card: 5px; --radius-control: 5px; }
+.paper, .motivation-card, .login-card { border-radius: 5px; box-shadow: 0 3px 0 #e3a7b9, 0 7px 16px rgb(112 36 62 / 7%), inset 0 0 0 2px #fffdfa; }
+.paper::before, .paper::after, .login-card::before, .login-card::after { width: 12px; height: 12px; }
+button:not(.paper):not(.icon-only) { border-radius: 5px; }
+.app-sidebar { background: linear-gradient(160deg,#41212e,#542a3b 75%,#633449); }
+@media (min-width:768px) { .app-sidebar .brand { border: 1px solid #aa6b83; border-bottom: 0; margin: 0 1px; padding: 12px 5px 24px; border-radius: 6px 6px 0 0; } }
+.pixel-motivation.paper { grid-template-columns: minmax(160px,1fr) minmax(0,1.5fr); min-height: 190px; border-radius: 5px; }
+.motivation-character::before { display:none; }
+.motivation-character .reference-girl { width:100%; height:190px; object-fit:contain; }
+.pixel-motivation .motivation-copy { z-index:1; }
+.pixel-motivation .motivation-copy p { max-width: 48ch; margin-inline:auto; }
+.pixel-goals .section-title, .settings-sync-heading { background-image:none; }
+.calendar-panel .calendar button { border-color: #edd1d7; background:#fff9f6; border-radius:5px; min-height:56px; }
+.calendar-panel .calendar button.today:not(.selected), .calendar-mini button.today:not(.selected) { border: 2px dashed #b66786; background:#fce6ed; }
+.calendar-panel .calendar button.selected { border-color:#963653; background:#963653; color:#fffaf7; }
+.calendar-panel .calendar button.has-entry:not(.selected) strong::after { display:none; }
+.calendar-marks { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px; }
+.calendar-marks span { display:inline-grid; place-items:center; min-width:11px; min-height:11px; font-size:.68rem; line-height:1; }
+.calendar button:not(.selected) [data-mark='✓'] { color:#527246; }
+.calendar button:not(.selected) [data-mark='♡'] { color:#a33b64; }
+.calendar button:not(.selected) [data-mark='☾'] { color:#885922; }
+.calendar button:not(.selected) [data-mark='✿'] { color:#a04472; }
+.calendar button:not(.selected) [data-mark='◆'] { color:#67538a; }
+.calendar-panel .calendar { margin-bottom:10px; }
+.calendar-layout { align-items:start; }
+.calendar-panel .calendar-today { margin-top:8px; }
+.calendar-details textarea { min-height: 180px; }
+.habits input[type=checkbox], .pretty-toggle input[type=checkbox] { appearance:none; display:grid; place-content:center; width:21px; height:21px; border:2px solid #b78b9c; border-radius:3px; background:#fffdfa; }
+.habits input[type=checkbox]:checked, .pretty-toggle input[type=checkbox]:checked { background:#dce8ca; border-color:#64834e; }
+.habits input[type=checkbox]:checked::after, .pretty-toggle input[type=checkbox]:checked::after { content:''; width:11px; height:7px; border:solid #456b38; border-width:0 0 3px 3px; transform:rotate(-45deg); }
+.habits label:has(input:checked) { background:#f0f5e8; border-color:#adc49b; }
+.prayer-card[data-status='done'] .prayer-icon, .prayer-card[data-status='ontime'] .prayer-icon { background:#dce8ca; }
+.journal-grid textarea { background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2rem - 1px),#e5cdd1 calc(2rem - 1px),#e5cdd1 2rem); background-origin:content-box; line-height:2rem; }
+.journal-grid > .paper::before { width:36px; height:10px; left:16px; top:-4px; background:repeating-linear-gradient(45deg,#efafc3 0 4px,#f8d8e2 4px 8px); opacity:.75; }
+.garden-stage { width:48px; height:54px; flex:0 0 48px; }
+.goal-meter progress, .pixel-goal-row progress, .current-progress progress { border-radius:3px; }
+.goal-meter progress::-webkit-progress-value, .pixel-goal-row progress::-webkit-progress-value { background:repeating-linear-gradient(90deg,#a6bd85 0 12px,#8da96d 12px 14px); }
+.goal-meter progress::-moz-progress-bar, .pixel-goal-row progress::-moz-progress-bar { background:#94ae76; }
+.settings-account .account-profile { background:linear-gradient(110deg,#fff0f4,#fff9f5); padding-right:15px; }
+.login { background: url('/pixel/ui/clouds.svg') left bottom / min(32vw,340px) auto no-repeat, url('/pixel/ui/clouds.svg') right bottom / min(36vw,380px) auto no-repeat, radial-gradient(ellipse at 80% 90%,#ffefd8,transparent 48%),#fce9ed; }
+/* Feedback and irreversible-action confirmation. */
+.toast-region { position:fixed; z-index:100; right:max(20px,env(safe-area-inset-right)); bottom:max(20px,env(safe-area-inset-bottom)); width:min(390px,calc(100vw - 32px)); pointer-events:none; }
+.bloom-toast { pointer-events:auto; display:grid; grid-template-columns:44px minmax(0,1fr) 36px; align-items:start; gap:12px; padding:14px; border:2px solid #a5bc91; border-radius:6px; background:#f5f8ee; box-shadow:0 4px 0 #a5bc91,0 10px 30px #49233026; color:#492330; animation:toast-in .18s ease-out; }
+.bloom-toast[data-kind='deleted'] { border-color:#d89bb0; background:#fff2f5; box-shadow:0 4px 0 #d89bb0,0 10px 30px #49233026; }
+.bloom-toast[data-kind='error'], .bloom-toast[data-kind='warning'] { border-color:#c98293; background:#fff1e5; box-shadow:0 4px 0 #c98293,0 10px 30px #49233026; }
+.toast-icon { display:grid; place-items:center; width:44px; height:44px; background:#e0ebd2; border-radius:5px; color:#456b38; }
+.toast-icon img { width:32px; height:32px; }
+.bloom-toast:not([data-kind='saved']):not([data-kind='synced']) .toast-icon { background:#f6d6df; color:#963653; }
+.toast-copy strong { display:block; font-family:'Pixelify Sans',sans-serif; font-size:1.12rem; line-height:1.2; }
+.toast-copy p { font-size:.85rem; line-height:1.45; margin-top:4px; overflow-wrap:anywhere; }
+.toast-close.plain.icon-only { min-width:36px; width:36px; min-height:36px; height:36px; padding:5px; background:transparent; border-color:transparent; box-shadow:none; }
+.toast-retry.plain { margin-top:8px; min-height:40px; }
+@keyframes toast-in { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:translateY(0)} }
+.bloom-modal { border-radius:6px; }
+.delete-modal { width:min(440px,calc(100% - 32px)); }
+.delete-modal .modal-heading { background:#f9dce6; }
+.delete-illustration { display:grid; place-items:center; }
+.delete-illustration img { width:82px; height:72px; }
+.delete-copy { text-align:center; display:grid; gap:9px; overflow-wrap:anywhere; }
+.delete-copy h3 { font-size:1.18rem; }
+.delete-copy p { color:#79545f; line-height:1.5; }
+.delete-copy .delete-warning { font-size:.85rem; color:#953b55; font-weight:800; }
+.delete-actions { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+button.danger-button { background:#9a304b; border-color:#82223d; color:#fffaf7; }
+@media (hover:hover) and (pointer:fine) { button.danger-button:hover:not(:disabled) { background:#76223a; } }
+@media (max-width:767px) { .toast-region { bottom:calc(82px + env(safe-area-inset-bottom,0px)); right:16px; } .pixel-motivation.paper { grid-template-columns:minmax(0,1fr); gap:2px; min-height:0; text-align:center; padding:12px; } .motivation-character .reference-girl { height:130px; } .calendar-panel .calendar button { min-height:43px; } .calendar-panel .calendar { gap:4px; } .calendar-marks span { min-width:9px; font-size:.58rem; } .login { background-size:100px auto,120px auto,auto,auto; } }
+@media (max-width:360px) { .delete-actions { grid-template-columns:1fr; } .bloom-toast { grid-template-columns:34px minmax(0,1fr) 36px; padding:10px; gap:8px; } .toast-icon {width:34px;height:34px;} }
+@media (prefers-reduced-motion:reduce) { .bloom-toast { animation:none; } }
+.settings-info-art { width:36px; height:36px; flex:0 0 36px; }
+.calendar-legend b { display:inline-grid; min-width:14px; text-align:center; font-weight:900; }
+.calendar-legend [data-mark='✓'] { color:#527246; }
+.calendar-legend [data-mark='♡'] { color:#a33b64; }
+.calendar-legend [data-mark='☾'] { color:#885922; }
+.calendar-legend [data-mark='✿'] { color:#a04472; }
+.calendar-legend [data-mark='◆'] { color:#67538a; }
+.login-card > button svg { background:#fff; padding:3px; box-sizing:content-box; border-radius:3px; }
+@media (hover:hover) and (pointer:fine) { .calendar-panel .calendar button:not(.selected):hover:not(:disabled) { background:#fce5ed; border-color:#b66786; } }

@@ -3,12 +3,11 @@
 }
 
 html {
-  min-width: 320px;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background: var(--color-bg);
@@ -24,6 +23,8 @@ textarea {
 
 button {
   display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
   min-height: 44px;
   align-items: center;
   justify-content: center;
@@ -36,6 +37,7 @@ button {
   cursor: pointer;
   font-weight: 800;
   line-height: 1.2;
+  overflow-wrap: anywhere;
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
@@ -43,9 +45,11 @@ button {
     transform var(--transition-fast);
 }
 
-button:hover:not(:disabled) {
-  border-color: var(--color-rose-dark);
-  background: var(--color-rose-dark);
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled) {
+    border-color: var(--color-rose-dark);
+    background: var(--color-rose-dark);
+  }
 }
 
 button:active:not(:disabled) {
@@ -63,14 +67,17 @@ button.plain {
   color: var(--color-rose-dark);
 }
 
-button.plain:hover:not(:disabled) {
-  border-color: var(--color-rose);
-  background: #f1cbd8;
+@media (hover: hover) and (pointer: fine) {
+  button.plain:hover:not(:disabled) {
+    border-color: var(--color-rose);
+    background: #f1cbd8;
+  }
 }
 
 button.icon-only {
-  width: 42px;
-  min-width: 42px;
+  width: 44px;
+  min-width: 44px;
+  flex: 0 0 44px;
   padding: 8px;
 }
 
@@ -218,3 +225,6 @@ small,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Long user-generated text must not widen cards or dialog grids. */
+h1, h2, h3, p, small, label, strong { overflow-wrap: anywhere; }

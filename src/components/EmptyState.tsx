@@ -6,7 +6,7 @@ type EmptyStateProps = {
 export default function EmptyState({ title, description }: EmptyStateProps) {
   return (
     <section className="empty-state">
-      <img src="/pixel/scene-garden.svg" alt="" aria-hidden="true" />
+      <img src="/pixel/garden/seed.svg" alt="" aria-hidden="true" />
       <div>
         <h3>{title}</h3>
         <p>{description}</p>

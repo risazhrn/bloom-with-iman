@@ -24,11 +24,13 @@
   text-align: left;
 }
 
-.pixel-stat:hover:not(:disabled) {
-  border-color: var(--color-rose);
-  background: #fff6f5;
-  color: var(--color-ink);
-  box-shadow: 0 6px 18px rgb(89 44 58 / 8%);
+@media (hover: hover) and (pointer: fine) {
+  .pixel-stat:hover:not(:disabled) {
+    border-color: var(--color-rose);
+    background: #fff6f5;
+    color: var(--color-ink);
+    box-shadow: 0 6px 18px rgb(89 44 58 / 8%);
+  }
 }
 
 .reference-stat-icon {
@@ -57,7 +59,7 @@
 .pixel-motivation.paper {
   display: grid;
   min-height: 146px;
-  grid-template-columns: minmax(150px, 0.7fr) minmax(0, 1.8fr) minmax(90px, 0.5fr);
+  grid-template-columns: minmax(100px, 0.65fr) minmax(0, 1.8fr);
   align-items: center;
   gap: 16px;
   overflow: hidden;
@@ -68,8 +70,7 @@
   box-shadow: 0 3px 0 #e7c5cf, inset 0 0 0 3px #fff8f2;
 }
 
-.motivation-character,
-.motivation-mosque {
+.motivation-character {
   display: grid;
   height: 100%;
   place-items: center;
@@ -112,16 +113,9 @@
   font-size: 0.95rem;
 }
 
-.banner-moon {
-  width: 100%;
-  max-width: 130px;
-  height: 108px;
-  object-fit: contain;
-}
-
 .pixel-home-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(250px, 0.92fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 15px;
 }
@@ -135,17 +129,6 @@
   padding: 17px;
   border-radius: 15px;
   box-shadow: var(--shadow-soft), inset 0 0 0 2px #fffdf9;
-}
-
-.pixel-home-grid > .paper::before {
-  position: absolute;
-  top: 10px;
-  right: 13px;
-  color: var(--color-gold);
-  content: '✦';
-  font-size: 0.9rem;
-  opacity: 0.85;
-  pointer-events: none;
 }
 
 .home-prayer-preview {
@@ -171,7 +154,7 @@
 .home-prayer-row {
   display: grid;
   min-width: 0;
-  grid-template-columns: 28px minmax(48px, 0.6fr) minmax(120px, 1fr);
+  grid-template-columns: 26px minmax(0, 0.65fr) minmax(0, 1.35fr);
   align-items: center;
   gap: 9px;
   padding: 4px 6px;
@@ -195,7 +178,7 @@
 }
 
 .home-prayer-row select {
-  min-height: 39px;
+  min-height: 44px;
   padding: 7px 9px;
   font-size: 0.82rem;
 }
@@ -223,10 +206,6 @@
   margin-top: 5px;
 }
 
-.diary-sparkle {
-  color: var(--color-gold);
-}
-
 .diary-input-label,
 .note-label {
   display: block;
@@ -238,15 +217,15 @@
 }
 
 .diary-card textarea {
-  min-height: 200px;
-  height: 126px;
+  min-height: 150px;
+  flex: 1;
   background: #f9e5eb;
 }
 
 .diary-card-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   margin-top: 12px;
 }
@@ -273,9 +252,9 @@
 }
 
 .mini-month .icon-only {
-  width: 34px;
-  min-width: 34px;
-  min-height: 34px;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 5px;
 }
 
@@ -313,10 +292,12 @@
   font-weight: 700;
 }
 
-.calendar button:hover:not(:disabled) {
-  border-color: var(--color-border);
-  background: #fff0f4;
-  color: var(--color-ink);
+@media (hover: hover) and (pointer: fine) {
+  .calendar button:not(.selected):hover:not(:disabled) {
+    border-color: var(--color-rose);
+    background: #fff0f4;
+    color: var(--color-ink);
+  }
 }
 
 .calendar button.today {
@@ -324,7 +305,8 @@
   background: #f9e0e8;
 }
 
-.calendar button.selected {
+.calendar button.selected,
+.calendar button.selected:hover:not(:disabled) {
   border-color: var(--color-rose);
   background: var(--color-rose);
   color: #fffaf7;
@@ -342,10 +324,11 @@
 
 .calendar-marks {
   max-width: 100%;
-  overflow: hidden;
   color: inherit;
-  font-size: 0.52rem;
-  white-space: nowrap;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .calendar-mini {
@@ -369,7 +352,7 @@
 }
 
 .pixel-goals {
-  grid-column: 1 / span 2;
+  grid-column: 1 / -1;
 }
 
 .pixel-goals .section-title {
@@ -391,7 +374,7 @@
 
 .pixel-goal-row {
   display: grid;
-  grid-template-columns: minmax(120px, 1fr) minmax(100px, 1.5fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
   align-items: center;
   gap: 12px;
   color: var(--color-muted);
@@ -427,22 +410,7 @@ progress::-moz-progress-bar {
 
 .pixel-goal-row strong {
   color: var(--color-ink);
-  white-space: nowrap;
-}
-
-.home-flower-scene {
-  display: grid;
-  grid-column: 3;
-  grid-row: 2;
-  min-height: 150px;
-  place-items: center;
-}
-
-.home-flower-scene img {
-  width: 100%;
-  max-width: 300px;
-  max-height: 220px;
-  object-fit: contain;
+  overflow-wrap: anywhere;
 }
 
 /* Worship */
@@ -504,7 +472,7 @@ progress::-moz-progress-bar {
 }
 
 .prayer-card select {
-  min-height: 39px;
+  min-height: 44px;
   padding: 7px 8px;
   font-size: 0.8rem;
 }
@@ -628,11 +596,19 @@ progress::-moz-progress-bar {
   font-size: 0.83rem;
 }
 
-.moods button:hover:not(:disabled),
-.moods button.selected {
+.moods button.selected,
+.moods button.selected:hover:not(:disabled) {
   border-color: var(--color-rose);
   background: #f5d1dd;
   color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .moods button:not(.selected):hover:not(:disabled) {
+    border-color: var(--color-rose);
+    background: #f9e0e8;
+    color: var(--color-ink);
+  }
 }
 
 .mood-icon {
@@ -672,14 +648,9 @@ progress::-moz-progress-bar {
   border-bottom: 1px solid #ead4d2;
   border-radius: 0;
   background-color: transparent;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 31px,
-    #ead8d5 32px,
-    transparent 33px
-  );
-  line-height: 1;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #ead8d5 31px, #ead8d5 32px);
+  background-origin: content-box;
+  line-height: 2rem;
 }
 
 .journal-pixel {
@@ -997,7 +968,7 @@ progress::-moz-progress-bar {
 .activity-history {
   display: grid;
   gap: 8px;
-  margin: 15px 0;
+  margin: 0;
 }
 
 .activity-history h3 {
@@ -1114,3 +1085,12 @@ progress::-moz-progress-bar {
 .device-current {
   background: #f6f4e8;
 }
+
+/* Keep shrinkable children from forcing intrinsic grid widths. */
+.pixel-stat > div, .goal-name > div, .account-profile > div:last-child,
+.diary-card-heading > div, .compact-goal-summary > .paper > div { min-width: 0; }
+.mini-month, .calendar-panel > .section-title { flex-wrap: nowrap; }
+.calendar-panel > .section-title > div { text-align: center; }
+.goal-meter small, .calendar-activity { flex-wrap: wrap; }
+.account-profile > div:last-child, .sync-detail > div { overflow-wrap: anywhere; }
+.compact-goal-actions .icon-only { flex: 0 0 44px; min-height: 44px; }

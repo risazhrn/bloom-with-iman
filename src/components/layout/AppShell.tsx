@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CalendarDays } from 'lucide-react';
 import type { PageName } from '../../types';
 import { NAV_ITEMS } from '../../lib/constants';
 import { formatDate } from '../../lib/date';
@@ -42,7 +43,9 @@ function Sidebar({ page, onNavigate }: Pick<AppShellProps, 'page' | 'onNavigate'
           </button>
         ))}
       </nav>
-      <img className="reference-flowers" src="/pixel/v17/tulip-trio.png" alt="" />
+      <div className="sidebar-garden" aria-hidden="true">
+        <img src="/pixel/v17/tulip-trio.png" alt="" />
+      </div>
     </aside>
   );
 }
@@ -68,7 +71,7 @@ export default function AppShell({
         <header className="app-header">
           <div className="app-header-date">
             <span className="mobile-brand">Bloom with Iman</span>
-            <span>{formatDate(today)}</span>
+            <span className="header-date-line"><CalendarDays size={17} aria-hidden="true" />{formatDate(today)}</span>
           </div>
           <div className="sync">
             <span
